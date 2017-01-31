@@ -2753,7 +2753,8 @@ static int copy_module_from_fd(int fd, struct load_info *info)
 	if (err)
 		goto out;
 
-	err = vfs_getattr(&f.file->f_path, &stat);
+	err = vfs_getattr(&f.file->f_path, &stat,
+			  STATX_BASIC_STATS, AT_STATX_SYNC_AS_STAT);
 	if (err)
 		goto out;
 
