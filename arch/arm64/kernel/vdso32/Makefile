@@ -10,6 +10,9 @@ ifeq ($(cc-name),clang)
 ifneq ($(GCC_ARM32_TC),)
   CC_ARM32 += --gcc-toolchain=$(GCC_ARM32_TC)
 endif
+  ifeq ($(LLVM),1)
+    LD_ARM32 ?= $(LD)
+  endif
 else
   CC_ARM32 := $(CROSS_COMPILE_ARM32)$(cc-name)
 endif
