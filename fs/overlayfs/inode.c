@@ -85,14 +85,7 @@ static int ovl_getattr(const struct path *path, struct kstat *stat,
 	struct path realpath;
 
 	ovl_path_real(dentry, &realpath);
-<<<<<<< HEAD
-	return vfs_getattr(&realpath, stat);
-=======
-	old_cred = ovl_override_creds(dentry->d_sb);
-	err = vfs_getattr(&realpath, stat, request_mask, flags);
-	ovl_revert_creds(old_cred);
-	return err;
->>>>>>> 1edddab7ef80 (statx: Add a system call to make enhanced file info available)
+	return vfs_getattr(&realpath, stat, request_mask, flags);
 }
 
 int ovl_permission(struct inode *inode, int mask)
